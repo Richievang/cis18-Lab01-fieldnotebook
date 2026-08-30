@@ -37,4 +37,9 @@ public class Sighting implements Describable {
     public String getNotes() {
         return notes;
     }
+
+    @Override
+    public String toString() {
+        return this.getSpecies();
+    }
 }

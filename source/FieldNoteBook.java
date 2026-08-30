@@ -6,6 +6,11 @@ import java.util.stream.Collectors;
 
 public class FieldNoteBook {
     private String owner;
+
+    public List<Sighting> getSightings() {
+        return sightings;
+    }
+
     private List<Sighting> sightings;
 
     public FieldNoteBook(String owner) {
@@ -49,6 +54,12 @@ public class FieldNoteBook {
         System.out.printf("--- %s' s notebook ---%n", owner);
         for(Sighting s : sightings) {
             System.out.println("  " + s.describe());
+        }
+    }
+
+    public void describeAll() {
+        for(Describable s : sightings) {
+            System.out.println(" " + s.describe());
         }
     }
 }

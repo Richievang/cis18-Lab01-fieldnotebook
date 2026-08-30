@@ -11,7 +11,7 @@ public class FieldNoteBookApp {
         nb.add(new BirdSighting("Steller's Jay", 6,
                 LocalDate.of(2026, 3, 15)));
         nb.add(new Sighting("Banana Slug", 3,
-                LocalDate.of(2026, 3, 15)));
+                LocalDate.of(2026, 4, 15)));
         nb.add(new TreeSighting("Douglas Fir", 4,
                 LocalDate.of(2026, 3, 16), 52.0));
 
@@ -22,7 +22,19 @@ public class FieldNoteBookApp {
         System.out.println("Sightings over 2: " +
         // [s.describe() for s in nb.sightings_over(2)]);
         nb.sightingsOver(2).stream().map(Sighting::describe)
-                .collect(Collectors.toList()));
+                .collect(Collectors.toList())
+        );
+        System.out.println("---");
+        new WeatherNote(LocalDate.of(2026, 3, 14), 40.0, "Sunny");
+        nb.describeAll();
+
+        System.out.println("---");
+        System.out.printf("Total organisms: %d%n", NotebookQueries.totalOrganisms(nb));
+        System.out.printf("Species seen: %s%n", NotebookQueries.speciesSeen(nb));
+        System.out.printf("Species seen: %s%n", NotebookQueries.sightingsOver(nb, 2));
+        System.out.printf("Busiest species: %s%n", NotebookQueries.busiestSpecies(nb));
+        System.out.printf("Sight as String: %s%n", NotebookQueries.sightingsListAsString(nb));
+        System.out.printf("Busiest species: %s%n", NotebookQueries.groupByMonth(nb));
 
     }
 }
